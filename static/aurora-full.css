@@ -1,0 +1,91 @@
+/* ShopMind — Hareketli vitrin. style.css dosyasından sonra yükleyin. */
+body { isolation:isolate; overflow-x:clip; background:#f8f9fe; color:#0c1230 }
+header { position:relative; z-index:2; background:#ffffff40; border-bottom:1px solid #ffffff70; backdrop-filter:blur(20px) }
+.top { gap:12px; padding:16px 0 }
+.logo span { color:#263dc2 }
+#search { border:1px solid #ffffffc9; background:#ffffff78; border-radius:40px; font-size:15px }
+#search::placeholder { color:#40496a }
+#search:focus { background:#fff; outline:2px solid #4055be }
+#bag,#discover,.add { background:#0b1024; color:white; border-radius:40px }
+nav { justify-content:center; position:relative; z-index:1; padding:12px 0 }
+nav button { font-weight:500; border-radius:40px }
+nav button[aria-pressed=true], nav button:hover { color:#101533; background:#ffffff99 }
+/* Katman 1: sayfanın iki kenarına kadar uzanan gökyüzü */
+.hero { position:relative; background:none; color:inherit; border-radius:0; overflow:visible;
+  display:flex; flex-direction:column-reverse; align-items:center; text-align:center;
+  padding:clamp(24px,4vh,58px) 0 90px; gap:18px }
+body::before,body::after {
+  content:""; position:fixed; pointer-events:none; z-index:-1;
+  inset:0;
+  border:0; border-radius:0; box-shadow:none; aspect-ratio:auto;
+}
+body::before {
+  background:radial-gradient(ellipse at 50% 42%,#f9fbff 0%,#d7e4ff 32%,transparent 62%),
+    linear-gradient(115deg,#4779ef,#acccff 43%,#7c76ff 82%,#474ce5);
+  opacity:.69;
+}
+/* Katman 2: farklı hızlarda kayan ışıklar */
+body::after {
+  background:
+    radial-gradient(ellipse closest-side,#ffffffed, transparent),
+    radial-gradient(ellipse closest-side,#91eeff,transparent),
+    radial-gradient(ellipse closest-side,#7462ff,transparent),
+    radial-gradient(ellipse closest-side,#4464f7,transparent);
+  background-size:72% 90%,58% 80%,56% 96%,48% 72%;
+  background-repeat:no-repeat;
+  background-position:30% 25%,-50% 80%,150% 50%,-35% 0%;
+  opacity:.67;
+}
+@keyframes skyFlow {
+  50% { background-position:52% 80%, -10% -60%, 120% 10%, -55% 130% }
+  100% { background-position:76% 10%, -58% 5%, 160% 110%, -5% 105% }
+}
+.hero img { position:static; width:clamp(115px,17vh,180px); height:auto; transform:rotate(9deg);
+  filter:drop-shadow(0 16px 14px #2636a646) }
+.hero div { width:100% }
+.hero small { font-weight:700; letter-spacing:2.8px; font-size:11px }
+.hero h1 { font-size:clamp(56px,7.5vw,112px); line-height:1.05; margin:12px 0 15px; font-weight:600 }
+.hero p { font-size:clamp(16px,1.5vw,21px); color:#232e55; margin-bottom:26px }
+#discover { padding:16px 26px; font-size:15px; box-shadow:0 8px 25px #15227527 }
+#discover:hover { background:#253bc0 }
+main>.row { margin:0 0 12px }
+article { border-radius:22px; box-shadow:0 5px 25px #27366408 }
+@keyframes hoverAir {
+  to { transform:translateY(-10px) rotate(-6deg) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  body::after { animation:skyFlow 12s ease-in-out infinite alternate }
+  .hero img { animation:hoverAir 4s ease-in-out infinite alternate }
+  article,#discover { transition:transform .25s,box-shadow .25s }
+  article:hover,#discover:hover { transform:translateY(-4px); box-shadow:0 16px 38px #27366420 }
+}
+@media(max-width:900px) {
+  nav { justify-content:flex-start }
+  .top { flex-wrap:wrap; gap:6px; justify-content:space-between }
+  #search { order:5; flex-basis:100%; margin:6px 0 0 }
+  .top button { padding:10px 5px; font-size:13px }
+  .hero { padding:24px 0 65px }
+}
+@media(max-width:520px) {
+  .top .logo { flex-basis:100%; text-align:center; font-size:26px }
+
+  .hero img { width:125px }
+}
+/* Hesap düğmesi */
+#accountBtn {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:12px 19px; border-radius:999px;
+  background:linear-gradient(115deg,#1748cc,#572fc5);
+  color:white; border:1px solid #ffffff90;
+  box-shadow:0 4px 14px #302e982b,inset 0 1px #ffffff38;
+}
+#accountBtn::before {
+  content:""; width:18px; height:18px; flex:none;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.9' stroke-linecap='round'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4 21v-2a8 6 0 0 1 16 0v2'/%3E%3C/svg%3E");
+}
+#accountBtn:hover { background:#242d99; box-shadow:0 5px 18px #35279c55 }
+#accountBtn:focus-visible { outline:3px solid #152159; outline-offset:3px }
+article { background:#ffffffed; border-color:#ffffffa8 }
+#count { color:#172345; background:#ffffffa8; padding:7px 13px; border-radius:30px }
+@media(max-width:520px) { #accountBtn { padding:10px; gap:4px } }
+.hero::before,.hero::after { content:none; animation:none }

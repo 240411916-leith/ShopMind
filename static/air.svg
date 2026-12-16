@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+<defs>
+<linearGradient id="metal"><stop stop-color="#7988a2"/><stop offset=".22" stop-color="#fff"/><stop offset=".64" stop-color="#cbd6e8"/><stop offset=".91" stop-color="#99a9c0"/><stop offset="1" stop-color="#f9fcff"/></linearGradient>
+<radialGradient id="cup" cx=".32" cy=".24" r=".84"><stop stop-color="white"/><stop offset=".65" stop-color="#dce5f3"/><stop offset="1" stop-color="#9babc7"/></radialGradient>
+<g id="ear"><rect x="-20" y="-115" width="28" height="90" rx="14" fill="url(#metal)"/><rect x="5" y="-74" width="68" height="157" rx="33" fill="#445473"/><rect x="10" y="-72" width="58" height="149" rx="28" fill="#7789a8"/><rect x="-44" y="-85" width="93" height="171" rx="45" fill="url(#metal)"/><rect x="-46" y="-81" width="83" height="161" rx="41" fill="url(#cup)" stroke="#fff9"/><path d="M-22 5 l12 -16 10 16 10 -16" stroke="#899bb8" stroke-width="5" fill="none"/></g></defs>
+<path d="M51 228 C-4 -13 404 -13 349 228" fill="none" stroke="#8696b1" stroke-width="41"/>
+<path d="M51 218 C-4 -21 404 -21 349 218" fill="none" stroke="url(#metal)" stroke-width="36"/>
+<path d="M39 190 C16 -23 384 -23 361 190" fill="none" stroke="white" opacity=".7" stroke-width="3"/>
+<use href="#ear" transform="translate(72 268) rotate(-18)"/><use href="#ear" transform="translate(328 268) rotate(18) scale(-1 1)"/></svg>

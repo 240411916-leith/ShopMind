@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShopMind • Keşfet</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='aurora-full.css') }}">
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="logo" href="/">Shop<span>Mind</span></a>
+  <input type="search" id="search" placeholder="Ürün veya kategori ara…" aria-label="Ürün ara">
+  <button id="accountBtn" type="button">Giriş Yap</button>
+  <button id="likes">♡ Favorilerim</button>
+  <button id="bag">Sepetim · 0</button>
+</div></header>
+<main class="wrap">
+  <nav id="categories" aria-label="Kategoriler"></nav>
+  <section class="hero">
+    <div><small>SES KOLEKSİYONU &nbsp; / &nbsp; 01</small>
+    <h1>Ritmini bul.</h1>
+    <p>Nova Air ile müziğine yer aç.</p>
+    <button id="discover">Kulaklığı incele &nbsp; →</button></div>
+    <img src="/static/air.svg" alt="Nova Air kulaklık">
+  </section>
+  <section id="aiSection" hidden>
+
+    <div class="ai-header">
+
+        <span class="ai-badge">
+            ✦ SHOPMIND AI
+        </span>
+
+        <h2>Sana Özel Öneriler</h2>
+
+        <p>
+            İlgi alanlarına göre senin için seçtik.
+        </p>
+
+    </div>
+
+    <div id="aiProducts"></div>
+
+</section>
+  <div class="row"><h2 id="heading">Öne çıkanlar</h2><span id="count"></span></div>
+  <section id="grid"></section>
+</main>
+<dialog id="panel"><form method="dialog"><button aria-label="Kapat">×</button></form><div id="content"></div></dialog>
+<dialog id="authModal">
+
+    <button id="closeAuth" type="button">×</button>
+
+    <h2 id="authTitle">Giriş Yap</h2>
+
+    <form id="authForm">
+
+        <input type="text" id="fullName"
+               placeholder="Ad Soyad" hidden>
+
+        <input type="email" id="email"
+               placeholder="E-posta" required>
+
+        <input type="password" id="password"
+               placeholder="Şifre" minlength="8" required>
+
+        <button type="submit" id="submitAuth">
+            Giriş Yap
+        </button>
+
+    </form>
+
+    <p id="authMessage"></p>
+
+    <button id="switchAuth" type="button">
+        Hesabın yok mu? Kayıt Ol
+    </button>
+
+</dialog>
+<script type="module" src="/static/store.js"></script>
+</body></html>
